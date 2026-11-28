@@ -1,6 +1,6 @@
 ---
 name: rea-http-reconstruction
-description: Reconstruct HTTP requests from decompiled application code using REA for authorized security assessments. Use this skill when the user connects via MCP (mobilePTDocker or native rea MCP) and asks to construct, reconstruct, or recover HTTP requests, headers, endpoints, or API calls from decompiled Android/iOS application code.
+description: Reconstruct HTTP requests from decompiled application code using REA for authorized security assessments. Use this skill whenever REA tools are available via any connected MCP server (native rea mcp, mobilePTDocker, or equivalent) and the user asks to construct, reconstruct, recover, or build HTTP requests, headers, endpoints, or full API call structures from decompiled Android/iOS application code.
 ---
 
 # REA HTTP Request Reconstruction
@@ -11,7 +11,7 @@ Use REA to understand decompiled application code and reconstruct HTTP requests 
 
 Do not merely extract endpoints or hardcoded strings. Establish how each request is constructed from its origin to the network transport layer.
 
-**Trigger**: Prefer this skill when the user has connected the `rea` or `mobilePTDocker` MCP server and requests construction of HTTP requests, headers, or full API call reconstruction from decompiled code.
+**Trigger**: Apply this skill when any connected MCP exposes REA analysis tools and the user requests HTTP request/header reconstruction from decompiled code. Works with Claude Code, Codex, Grok Build, Antigravity, and any other agent that loads skills from `.claude/skills/` or compatible paths.
 
 ## 1. REA Capability Discovery
 
