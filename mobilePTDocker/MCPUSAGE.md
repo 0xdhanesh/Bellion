@@ -38,7 +38,7 @@ Start or restart Claude Code, then open `/mcp` to inspect the connection.
 
 - Open Settings → Developer → Edit Config.
 - Merge the server entry from [mcp.json](mcp.json) into `mcpServers`, replace the workspace placeholder, save and restart Claude Desktop.
-- Config file: `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows).
+- Config file: `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\\Claude\\claude_desktop_config.json` (Windows).
 
 ## 3. Codex CLI / local desktop or IDE client
 
@@ -146,6 +146,16 @@ output path, execution limits, and whether runtime/network actions are allowed.
 ### iOS inventory
 
 > Using the configured usbmuxd connection in mobilePTDocker, list iOS devices and validate the existing pairing for UDID. Report available device metadata. Do not install apps or change pairing.
+
+### REA HTTP request reconstruction
+
+When the native `rea` MCP server is also connected, Claude Code will automatically consider the project skill `.claude/skills/rea-http-reconstruction` for requests to reconstruct HTTP requests or headers from decompiled code.
+
+Example prompt:
+
+> Using the connected REA MCP, reconstruct the HTTP requests for the authentication and account endpoints in /workspace/app.apk. Follow the full request lifecycle, classify parameters, and write the structured output under /workspace/rea-http-reconstruction/.
+
+You can also invoke the skill directly in Claude Code with `/rea-http-reconstruction`.
 
 ## 8. Files, argument arrays, and limits
 
@@ -263,3 +273,5 @@ deadline.
 Ask the client to discover `mobile-rea` tools, then inspect `/workspace/app.apk`
 as an Android package and decompile selected classes or native `.so` functions. Export needed evidence before ending the REA session; files in the
 shared mount persist, while in-memory sessions do not.
+
+When both the command bridge and the native `rea` MCP are connected, the project skill at `.claude/skills/rea-http-reconstruction/SKILL.md` is available in Claude Code for systematic HTTP request reconstruction from decompiled code.
