@@ -38,7 +38,7 @@ Start or restart Claude Code, then open `/mcp` to inspect the connection.
 
 - Open Settings → Developer → Edit Config.
 - Merge the server entry from [mcp.json](mcp.json) into `mcpServers`, replace the workspace placeholder, save and restart Claude Desktop.
-- Config file: `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows).
+- Config file: `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\\Claude\\claude_desktop_config.json` (Windows).
 
 ## 3. Codex CLI / local desktop or IDE client
 
@@ -146,6 +146,21 @@ output path, execution limits, and whether runtime/network actions are allowed.
 ### iOS inventory
 
 > Using the configured usbmuxd connection in mobilePTDocker, list iOS devices and validate the existing pairing for UDID. Report available device metadata. Do not install apps or change pairing.
+
+### REA HTTP request reconstruction
+
+The repository includes an agent skill for systematic HTTP request reconstruction from decompiled code:
+
+- Canonical location: `.agents/skills/rea-http-reconstruction/SKILL.md` (Codex, Antigravity, Grok Build compatibility, and others that read `.agents/skills/`)
+- Claude Code: `.claude/skills/rea-http-reconstruction/SKILL.md`
+
+When the native `rea` MCP server (or equivalent REA tools) is connected and the workspace contains these skill files, any supporting agent will consider the skill for requests to reconstruct HTTP requests, headers, or full API call structures from decompiled application code.
+
+Example prompt (works across clients):
+
+> Using the connected REA MCP, reconstruct the HTTP requests for the authentication and account endpoints in /workspace/app.apk. Follow the full request lifecycle, classify parameters, and write the structured output under /workspace/rea-http-reconstruction/.
+
+Invoke by name where supported (e.g. `/rea-http-reconstruction` in Claude Code or Grok, `$rea-http-reconstruction` in Codex).
 
 ## 8. Files, argument arrays, and limits
 
@@ -263,3 +278,5 @@ deadline.
 Ask the client to discover `mobile-rea` tools, then inspect `/workspace/app.apk`
 as an Android package and decompile selected classes or native `.so` functions. Export needed evidence before ending the REA session; files in the
 shared mount persist, while in-memory sessions do not.
+
+When the native `rea` MCP is connected and the workspace includes the skill files (`.agents/skills/rea-http-reconstruction/` and/or `.claude/skills/rea-http-reconstruction/`), supporting agents will use the skill for systematic HTTP request reconstruction from decompiled code.
