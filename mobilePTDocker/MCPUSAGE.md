@@ -149,13 +149,18 @@ output path, execution limits, and whether runtime/network actions are allowed.
 
 ### REA HTTP request reconstruction
 
-When the native `rea` MCP server is also connected, Claude Code will automatically consider the project skill `.claude/skills/rea-http-reconstruction` for requests to reconstruct HTTP requests or headers from decompiled code.
+The repository includes an agent skill for systematic HTTP request reconstruction from decompiled code:
 
-Example prompt:
+- Canonical location: `.agents/skills/rea-http-reconstruction/SKILL.md` (Codex, Antigravity, Grok Build compatibility, and others that read `.agents/skills/`)
+- Claude Code: `.claude/skills/rea-http-reconstruction/SKILL.md`
+
+When the native `rea` MCP server (or equivalent REA tools) is connected and the workspace contains these skill files, any supporting agent will consider the skill for requests to reconstruct HTTP requests, headers, or full API call structures from decompiled application code.
+
+Example prompt (works across clients):
 
 > Using the connected REA MCP, reconstruct the HTTP requests for the authentication and account endpoints in /workspace/app.apk. Follow the full request lifecycle, classify parameters, and write the structured output under /workspace/rea-http-reconstruction/.
 
-You can also invoke the skill directly in Claude Code with `/rea-http-reconstruction`.
+Invoke by name where supported (e.g. `/rea-http-reconstruction` in Claude Code or Grok, `$rea-http-reconstruction` in Codex).
 
 ## 8. Files, argument arrays, and limits
 
@@ -274,4 +279,4 @@ Ask the client to discover `mobile-rea` tools, then inspect `/workspace/app.apk`
 as an Android package and decompile selected classes or native `.so` functions. Export needed evidence before ending the REA session; files in the
 shared mount persist, while in-memory sessions do not.
 
-When both the command bridge and the native `rea` MCP are connected, the project skill at `.claude/skills/rea-http-reconstruction/SKILL.md` is available in Claude Code for systematic HTTP request reconstruction from decompiled code.
+When the native `rea` MCP is connected and the workspace includes the skill files (`.agents/skills/rea-http-reconstruction/` and/or `.claude/skills/rea-http-reconstruction/`), supporting agents will use the skill for systematic HTTP request reconstruction from decompiled code.
