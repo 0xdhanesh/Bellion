@@ -97,6 +97,84 @@ Replace the bind-path placeholder and set `"timeoutSeconds": 330` in this
 server's object for long bridge calls. In the IDE, open MCP Servers → Manage MCP
 Servers → View raw config to edit the active file.
 
+## 5a. Hermes Agent
+
+On the host, after step 1, from the directory to mount as `/workspace`:
+
+```bash
+hermes mcp add cryptDocker -- docker run --rm -i --cap-drop=ALL --security-opt=no-new-privileges --ulimit fsize=16777216:16777216 --mount "type=bind,src=$(pwd),dst=/workspace" \
+  cryptdocker:latest python3 /opt/security/mcp_server.py
+hermes mcp list
+hermes mcp test cryptDocker
+```
+
+Or edit `~/.hermes/config.yaml` directly (absolute path required):
+
+```yaml
+mcp_servers:
+  cryptDocker:
+    command: docker
+    args:
+      - run
+      - --rm
+      - -i
+      - --cap-drop=ALL
+      - --security-opt=no-new-privileges
+      - --ulimit
+      - fsize=16777216:16777216
+      - --mount
+      - type=bind,src=/ABSOLUTE/PATH/TO/workspace,dst=/workspace
+      - cryptdocker:latest
+      - python3
+      - /opt/security/mcp_server.py
+    timeout: 330
+    enabled: true
+```
+
+Start a new Hermes session (or run `/reload-mcp` in a running one). Tools appear
+as `mcp_cryptDocker_*`. Set `enabled: false` (or `hermes mcp disable cryptDocker`) to
+turn the server off without deleting it. `timeout` is the per-call limit in
+seconds; keep it above the bridge's 300-second cap.
+
+## 5b. OpenCode
+
+OpenCode reads local MCP servers from `opencode.json` in the project root, or
+globally from `~/.config/opencode/opencode.json`. Merge this entry (the command
+is a single array and the path must be absolute):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "cryptDocker": {
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--ulimit",
+        "fsize=16777216:16777216",
+        "--mount",
+        "type=bind,src=/ABSOLUTE/PATH/TO/workspace,dst=/workspace",
+        "cryptdocker:latest",
+        "python3",
+        "/opt/security/mcp_server.py"
+      ],
+      "enabled": true,
+      "timeout": 30000
+    }
+  }
+}
+```
+
+Alternatively run `opencode mcp add` for the interactive wizard (choose
+**Local**, then paste the `docker run ...` command from step 2). Check with
+`opencode mcp list`, then start `opencode`; the tools are exposed with the
+`cryptDocker_` prefix. `timeout` (milliseconds) covers startup and tool discovery.
+
 ## 6. Check connectivity and make the first request
 
 In any of these clients, ask:
